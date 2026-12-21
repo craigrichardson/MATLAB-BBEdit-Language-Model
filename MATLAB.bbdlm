@@ -3,8 +3,8 @@
   "BBLMLanguageDescriptionVersion": 1,
   "BBLMLanguageDisplayName": "MATLAB",
   "BBLMLanguageCode": "MtDL",
-  "BBLMVersionString": "0.9",
-  "BBLMBuildNumber": 9,
+  "BBLMVersionString": "0.9.1",
+  "BBLMBuildNumber": 10,
   "BBLMFilenameExtensions": [
     "m"
   ],
@@ -52,7 +52,7 @@
       },
       {
         "RunKind": "com.barebones.bblm.keyword",
-        "RunPattern": "(?m)(?:^|[;,])[ \\t]*\\Kend\\b(?=[ \\t]*(?:[;,%]|\\.\\.\\.|\\r?$))"
+        "RunPattern": "(?m)(?:^|[;,])[ \\t]*\\Kend\\b(?=[ \\t]*(?:[;%]|\\r?$|,(?![ \\t]*\\.{3})(?!(?:[^(){};\\r\\n%]++|\\([^()\\r\\n]*\\)|\\{[^{}\\r\\n]*\\})*+[)}])))"
       },
       {
         "RunKind": "com.barebones.bblm.variable",
@@ -84,7 +84,7 @@
       },
       {
         "RunKind": "com.barebones.bblm.indexed-symbol",
-        "RunPattern": "(?m)^[ \\t]*function[ \\t]+(?:(?:\\[[^\\]\\r\\n]*\\]|[a-zA-Z]\\w*)[ \\t]*=[ \\t]*)?\\K(?:(?:(?:get|set)\\.)?[a-zA-Z]\\w*)\\b"
+        "RunPattern": "(?m)^[ \\t]*function\\b[ \\t]*+(?:\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+(?:(?:\\[(?:[\\w,~ \\t]++|\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+\\]|[A-Za-z]\\w*)[ \\t]*+(?:\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+=[ \\t]*+(?:\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+)?\\K(?:(?:get|set)\\.)?[A-Za-z]\\w*\\b(?![ \\t]*=)"
       },
       {
         "RunKind": "com.barebones.bblm.predefined-symbol",
@@ -95,7 +95,7 @@
   "BBLMSymbolRules": {
     "FunctionPatterns": [
       {
-        "FunctionPattern": "(?m)^[ \\t]*function[ \\t]+(?:(?:\\[[^\\]\\r\\n]*\\]|[a-zA-Z]\\w*)[ \\t]*=[ \\t]*)?(?<function_name>(?:(?:get|set)\\.)?[a-zA-Z]\\w*)\\b",
+        "FunctionPattern": "(?m)^[ \\t]*function\\b[ \\t]*+(?:\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+(?:(?:\\[(?:[\\w,~ \\t]++|\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+\\]|[A-Za-z]\\w*)[ \\t]*+(?:\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+=[ \\t]*+(?:\\.{3}[^\\r\\n]*+(?:\\r\\n|\\n|\\r)[ \\t]*+)*+)?(?<function_name>(?:(?:get|set)\\.)?[A-Za-z]\\w*\\b)(?![ \\t]*=)",
         "FunctionKind": "function",
         "GeneratesFold": false
       },
@@ -114,7 +114,7 @@
   "BBLMFoldRules": {
     "PatternDelimiterFolds": [
       {
-        "StartPattern": "(?m)^[ \\t]*(?:(?:function|classdef|if|for|parfor|while|switch|try|spmd)\\b|(?:properties|methods|events|enumeration|arguments)\\b(?=[ \\t]*(?:\\(|%|\\r?$)))(?![^%\\r\\n]*[,;][ \\t]*end\\b)[^\\r\\n]*",
+        "StartPattern": "(?m)^[ \\t]*(?:(?:function|classdef|if|for|parfor|while|switch|try|spmd)\\b|(?:properties|methods|events|enumeration|arguments)\\b(?=[ \\t]*(?:\\(|%|\\r?$)))(?![^%\\r\\n]*[,;][ \\t]*end\\b(?=[ \\t]*(?:[;%]|\\r?$|,(?![ \\t]*\\.{3})(?!(?:[^(){};\\r\\n%]++|\\([^()\\r\\n]*\\)|\\{[^{}\\r\\n]*\\})*+[)}]))))[^\\r\\n]*",
         "EndPattern": "(?m)^[ \\t]*end\\b(?=[ \\t]*[,;]?[ \\t]*(?:%|\\r?$))",
         "FoldKind": "generic"
       }

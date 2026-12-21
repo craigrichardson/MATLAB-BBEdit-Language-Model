@@ -13,7 +13,7 @@ Playgrounds, providing a new mechanism for implementing syntax highlighting.
 This package uses a DLM to define MATLAB syntax highlighting, code folding and
 function navigation within BBEdit.
 
-Version 0.9 · Requires BBEdit 16.1 or later.
+Version 0.9.1 · Requires BBEdit 16.1 or later.
 
 - MATLAB.bbdlm defines the MATLAB language rules.
 - MATLAB-Light.bbColorScheme uses dark text on a white background.
@@ -108,6 +108,10 @@ What to look for
 - Folding and nested functions — Find scaleSamples and its nested function
   applyGain. Use the fold controls in the left margin to collapse and expand
   the code.
+
+In section 05, check that end in cube(:, end, 1) uses the ordinary text colour
+and that the if block below it folds. The function menu should show lastColumn
+and indexBounds even though their declarations span multiple lines.
 
 Optional checks in MATLAB
 -------------------------

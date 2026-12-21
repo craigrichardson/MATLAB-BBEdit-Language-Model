@@ -111,6 +111,16 @@ end
 %% 05  Indexing, cells, structures and tables
 function testIndexingAndTables()
     A = [2 1; 1 3];
+    % Indexing end stays in the ordinary text colour.
+    cube = cat(3, A, 2*A);
+    assert(isequal(cube(:, end, 1), lastColumn(A)));
+    assert(isequal(squeeze(cube(1, end, :)), [1; 2]));
+    % This if block should fold even though its condition contains end.
+    if A(1, end) > 0
+        [lo, hi] = indexBounds(A);
+        assert(lo == 1 && hi == 3);
+    end
+
     series = 10:-2:2;
     row = A(1, :);  last = A(:, end);
     flat = A(:);  reverse = series(end:-1:1);
@@ -123,6 +133,18 @@ function testIndexingAndTables()
     times = T.RT;  firstTime = T{1,'RT'};
     [~, index] = max(times);
     assert(index == 2 && isequal(reverse, 2:2:10));
+end
+
+% Look for both function names in the navigation menu.
+function column = ...
+        lastColumn(A)
+    column = A(:, end);
+end
+
+function [lo, ...
+          hi] = indexBounds(A)
+    lo = min(A(:));
+    hi = max(A(:));
 end
 
 %% 06  Relational and logical operators
