@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BackgroundColor</key>
+	<string>rgba(1.000000000,1.000000000,1.000000000,1.0)</string>
+	<key>HighlightInsertionPoint</key>
+	<false/>
+	<key>InsertionPointLineHighlightColor</key>
+	<string>rgba(0.949019608,0.972549020,1.000000000,1.0)</string>
+	<key>InvisibleOthersColor</key>
+	<string>rgba(0.627450980,0.250980392,0.250980392,1.0)</string>
+	<key>InvisibleSpacesColor</key>
+	<string>rgba(0.674509804,0.713725490,0.756862745,1.0)</string>
+	<key>PrimaryHighlightColor</key>
+	<string>rgba(0.717647059,0.850980392,1.000000000,1.0)</string>
+	<key>SecondaryHighlightColor</key>
+	<string>rgba(0.874509804,0.890196078,0.909803922,1.0)</string>
+	<key>SpellingColor</key>
+	<string>rgba(0.772549020,0.129411765,0.156862745,1.0)</string>
+	<key>com.barebones.bblm.block-comment</key>
+	<string>rgba(0.000000000,0.486274510,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.code</key>
+	<string>rgba(0.000000000,0.000000000,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.comment</key>
+	<string>rgba(0.000000000,0.486274510,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.double-string</key>
+	<string>rgba(0.627450980,0.125490196,0.941176471,1.0)</string>
+	<key>com.barebones.bblm.indexed-symbol</key>
+	<string>rgba(0.000000000,0.000000000,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.keyword</key>
+	<string>rgba(0.000000000,0.000000000,1.000000000,1.0)</string>
+	<key>com.barebones.bblm.line-comment</key>
+	<string>rgba(0.000000000,0.486274510,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.number</key>
+	<string>rgba(0.000000000,0.000000000,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.predefined-symbol</key>
+	<string>rgba(0.000000000,0.000000000,0.000000000,1.0)</string>
+	<key>com.barebones.bblm.sgml-tag</key>
+	<string>rgba(0.607843137,0.301960784,0.129411765,1.0)</string>
+	<key>com.barebones.bblm.single-string</key>
+	<string>rgba(0.627450980,0.125490196,0.941176471,1.0)</string>
+	<key>com.barebones.bblm.string</key>
+	<string>rgba(0.627450980,0.125490196,0.941176471,1.0)</string>
+	<key>com.barebones.bblm.variable</key>
+	<string>rgba(0.000000000,0.470588235,0.470588235,1.0)</string>
+	<key>com.barebones.bblm.xml-pi</key>
+	<string>rgba(0.501960784,0.376470588,0.000000000,1.0)</string>
+</dict>
+</plist>

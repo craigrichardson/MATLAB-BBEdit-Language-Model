@@ -1,0 +1,123 @@
+{
+  "com.barebones.DocumentType": "DeclarativeLanguageModule",
+  "BBLMLanguageDescriptionVersion": 1,
+  "BBLMLanguageDisplayName": "MATLAB",
+  "BBLMLanguageCode": "MtDL",
+  "BBLMVersionString": "0.9",
+  "BBLMBuildNumber": 9,
+  "BBLMFilenameExtensions": [
+    "m"
+  ],
+  "BBLMIsCaseSensitive": true,
+  "BBLMCommentLineDefault": "%",
+  "BBLMSyntaxRules": {
+    "KeywordGroups": [
+      {
+        "RunKind": "com.barebones.bblm.keyword",
+        "Keywords": [
+          "break",
+          "case",
+          "catch",
+          "classdef",
+          "continue",
+          "else",
+          "elseif",
+          "for",
+          "function",
+          "global",
+          "if",
+          "otherwise",
+          "parfor",
+          "persistent",
+          "return",
+          "spmd",
+          "switch",
+          "try",
+          "while"
+        ]
+      }
+    ],
+    "PatternRuns": [
+      {
+        "RunKind": "com.barebones.bblm.block-comment",
+        "RunPattern": "(?m)^[ \\t]*%\\{[ \\t]*(?=\\r?$)(?s:.*?)(?:^[ \\t]*%\\}[ \\t]*(?=\\r?$)|\\z)"
+      },
+      {
+        "RunKind": "com.barebones.bblm.xml-pi",
+        "RunPattern": "(?m)^[ \\t]*\\K![^\\r\\n]*"
+      },
+      {
+        "RunKind": "com.barebones.bblm.keyword",
+        "RunPattern": "\\.{3}"
+      },
+      {
+        "RunKind": "com.barebones.bblm.keyword",
+        "RunPattern": "(?m)(?:^|[;,])[ \\t]*\\Kend\\b(?=[ \\t]*(?:[;,%]|\\.\\.\\.|\\r?$))"
+      },
+      {
+        "RunKind": "com.barebones.bblm.variable",
+        "RunPattern": "(?m)^[ \\t]*(?:global|persistent)[ \\t]+\\K[A-Za-z]\\w*(?:[ \\t]+[A-Za-z]\\w*)*"
+      },
+      {
+        "RunKind": "com.barebones.bblm.sgml-tag",
+        "RunPattern": "(?m)^[ \\t]*[A-Za-z]\\w*(?:\\.[A-Za-z]\\w*)?[ \\t]+\\K(?:\\([ \\t]*(?:\\d+|:)(?:[ \\t]*,[ \\t]*(?:\\d+|:))*[ \\t]*\\)[ \\t]*(?:[A-Za-z]\\w*(?:\\.[A-Za-z]\\w*)*)?|(?:double|single|logical|string|char|u?int(?:8|16|32|64)|cell|struct|table|datetime)\\b)(?:[ \\t]*\\{[^\\r\\n{}]*\\})?(?=[ \\t]*(?:=(?!=)|%|\\r?$))"
+      },
+      {
+        "RunKind": "com.barebones.bblm.line-comment",
+        "RunPattern": "(?m)(?:^%%(?=[ \\t]+[^%\\s])|(?<=^%%[ \\t])[ \\t]*[^%\\s][^\\r\\n]*|(?<=\\.\\.\\.)[^\\r\\n]+|%[^\\r\\n]*)"
+      },
+      {
+        "RunKind": "com.barebones.bblm.double-string",
+        "RunPattern": "\"(?:[^\"\\r\\n]++|\"\")*+(?:\"|(?=[\\r\\n]|\\z))"
+      },
+      {
+        "RunKind": "com.barebones.bblm.single-string",
+        "RunPattern": "(?<![\\w.\\]\\)}'\\\"])'(?:[^'\\r\\n]++|'')*+(?:'|(?=[\\r\\n]|\\z))"
+      },
+      {
+        "RunKind": "com.barebones.bblm.number",
+        "RunPattern": "(?<![\\w.])(?:0[xX][a-fA-F0-9]+(?:[us](?:8|16|32|64))?|0[bB][01]+(?:[us](?:8|16|32|64))?|(?:\\d+(?:\\.(?![.*/^\\\\\\x27])\\d*)?|\\.\\d+)(?:[eEdD][+-]?\\d+)?[ij]?)(?!\\w)"
+      },
+      {
+        "RunKind": "com.barebones.bblm.keyword",
+        "RunPattern": "(?m)^[ \\t]*\\K(?:arguments|properties|methods|events|enumeration)\\b(?=[ \\t]*(?:\\(|%|\\r?$))"
+      },
+      {
+        "RunKind": "com.barebones.bblm.indexed-symbol",
+        "RunPattern": "(?m)^[ \\t]*function[ \\t]+(?:(?:\\[[^\\]\\r\\n]*\\]|[a-zA-Z]\\w*)[ \\t]*=[ \\t]*)?\\K(?:(?:(?:get|set)\\.)?[a-zA-Z]\\w*)\\b"
+      },
+      {
+        "RunKind": "com.barebones.bblm.predefined-symbol",
+        "RunPattern": "(?<![\\w.])(?:abs|acos|addpath|all|any|arrayfun|asin|assert|atan|atan2|audioread|audiowrite|axes|bar|cd|ceil|cell|cellfun|cellstr|char|class|clear|close|complex|conj|contains|copyfile|cos|cumsum|datetime|delete|diag|diff|dir|disp|double|drawnow|endsWith|eps|error|eval|exist|exp|eye|fclose|feof|fft|fgetl|figure|fileparts|find|fix|floor|fopen|fprintf|fread|fscanf|fullfile|func2str|fwrite|genpath|getenv|grid|hold|ifft|imag|input|inputParser|int16|int32|int64|int8|ischar|isempty|isequal|isfield|isfile|isfinite|isfolder|isinf|islogical|ismac|isnan|isnumeric|ispc|isscalar|isstring|isstruct|isunix|isvector|join|length|linspace|load|log|log10|logical|lower|matlabroot|max|mean|median|min|mkdir|mod|ndims|nnz|numel|ones|path|pause|plot|prod|pwd|rand|randi|randn|readmatrix|readtable|real|regexp|regexprep|repmat|reshape|restoredefaultpath|rmpath|rng|round|run|save|savepath|setenv|sign|sin|single|size|sort|split|sprintf|sqrt|squeeze|startsWith|std|strcmp|strcmpi|string|strjoin|strrep|strsplit|strtrim|struct|subplot|sum|table|tan|tic|toc|transpose|uint16|uint32|uint64|uint8|unique|upper|userpath|var|warning|which|writematrix|writetable|xlabel|ylabel|zeros)(?=[ \\t]*\\()"
+      }
+    ]
+  },
+  "BBLMSymbolRules": {
+    "FunctionPatterns": [
+      {
+        "FunctionPattern": "(?m)^[ \\t]*function[ \\t]+(?:(?:\\[[^\\]\\r\\n]*\\]|[a-zA-Z]\\w*)[ \\t]*=[ \\t]*)?(?<function_name>(?:(?:get|set)\\.)?[a-zA-Z]\\w*)\\b",
+        "FunctionKind": "function",
+        "GeneratesFold": false
+      },
+      {
+        "FunctionPattern": "(?m)^[ \\t]*classdef[ \\t]+(?:\\([^\\r\\n)]*\\)[ \\t]*)?(?<function_name>[a-zA-Z]\\w*)\\b",
+        "FunctionKind": "class",
+        "GeneratesFold": false
+      },
+      {
+        "FunctionPattern": "(?m)(?:(?<=^%%)|^[ \\t]+%%)[ \\t]+(?<function_name>[^%\\s][^\\r\\n]*)",
+        "FunctionKind": "named-mark",
+        "GeneratesFold": false
+      }
+    ]
+  },
+  "BBLMFoldRules": {
+    "PatternDelimiterFolds": [
+      {
+        "StartPattern": "(?m)^[ \\t]*(?:(?:function|classdef|if|for|parfor|while|switch|try|spmd)\\b|(?:properties|methods|events|enumeration|arguments)\\b(?=[ \\t]*(?:\\(|%|\\r?$)))(?![^%\\r\\n]*[,;][ \\t]*end\\b)[^\\r\\n]*",
+        "EndPattern": "(?m)^[ \\t]*end\\b(?=[ \\t]*[,;]?[ \\t]*(?:%|\\r?$))",
+        "FoldKind": "generic"
+      }
+    ]
+  }
+}
