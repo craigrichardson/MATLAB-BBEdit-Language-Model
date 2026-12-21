@@ -1,1 +1,1 @@
-# MATLAB-BBEdit-Langage-Model
+# MATLAB-BBEdit-Language-Model
