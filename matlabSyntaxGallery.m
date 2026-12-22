@@ -1,5 +1,6 @@
 %% MATLAB syntax gallery
 function matlabSyntaxGallery(mode)
+    % MATLAB for BBEdit 0.9.2
     % Open this file in MATLAB or BBEdit to compare syntax colours.
     % Use the function menu to jump to an example. Running is optional.
     % Run matlabSyntaxGallery to check the examples in local workspaces.
@@ -29,6 +30,11 @@ function matlabSyntaxGallery(mode)
     testFunctionHandles();
     [y, label] = matlabHighlightDemo();
     assert(isequal(size(y), [3 1]) && contains(label, "100%"));
+    testValidationLookalikes();
+    testAdditionalSyntax();
+    assert(checkedGain(3, Gain=2) == 6);
+    assert(sumScalars(1, 2, 3) == 6);
+    disp("MATLAB syntax gallery assertions passed.")
     % Scope, parallel and shell examples are for inspection only.
 end
 
@@ -311,10 +317,13 @@ end
 %% 14  SyntaxSample class source
 function source = syntaxSampleSource()
     lines = [
-        "classdef SyntaxSample < matlab.mixin.SetGet & matlab.mixin.Copyable"
+        "classdef (Sealed) SyntaxSample < matlab.mixin.SetGet & matlab.mixin.Copyable"
         "    % Class attributes, property validation, events and accessors"
         "    properties"
         "        Gain (1,1) double {mustBePositive} = 1"
+        "    end"
+        "    properties (SetAccess = private)"
+        "        SampleRate (1,1) double {mustBePositive} = 1000"
         "    end"
         "    properties (Constant)"
         "        Units = ""mV"""
@@ -342,6 +351,11 @@ function source = syntaxSampleSource()
         "            notify(obj, 'GainChanged');"
         "        end"
         "    end"
+        "    methods (Access = private)"
+        "        function value = samplePeriod(obj)"
+        "            value = 1 / obj.SampleRate;"
+        "        end"
+        "    end"
         "    methods (Static)"
         "        function m = describe()"
         "            m = ?SyntaxSample;"
@@ -362,4 +376,46 @@ function source = syntaxStateSource()
         "end"
     ];
     source = char(join(lines, newline));
+end
+
+%% 16  Input and output validation
+function result = checkedGain(value, options)
+    % The declaration constraints should use the validation colour.
+    arguments (Input)
+        value {mustBeNumeric, mustBeFinite}
+        options.Gain (1,1) double {mustBeFinite, mustBePositive} = 1
+    end
+    arguments (Output)
+        result (1,1) double {mustBeFinite}
+    end
+    result = double(value) * options.Gain;
+end
+
+%% 17  Repeating inputs
+function total = sumScalars(value)
+    arguments (Repeating)
+        value (1,1) double {mustBeReal, mustBeFinite}
+    end
+    total = sum([value{:}]);
+end
+
+%% 18  Ordinary expressions that resemble validation
+function testValidationLookalikes()
+    % Neither double nor (1) should use the validation colour.
+    disp double
+    if (1)
+        sample = [10 20; 30 40];
+        sample (1,2) = 25;
+        assert(sample(1,2) == 25);
+    end
+end
+
+%% 19  Nested indexing, continued handles and inline conditionals
+function testAdditionalSyntax()
+    groups = {{1, 2}, {3, 4}};
+    first = groups{end}{1};
+    twice = @(x) ...
+        2 .* x;
+    if first == 3, first = twice(first); end
+    assert(first == 6);
 end

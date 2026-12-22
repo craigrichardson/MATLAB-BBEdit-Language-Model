@@ -13,7 +13,7 @@ Playgrounds, providing a new mechanism for implementing syntax highlighting.
 This package uses a DLM to define MATLAB syntax highlighting, code folding and
 function navigation within BBEdit.
 
-Version 0.9.1 · Requires BBEdit 16.1 or later.
+Version 0.9.2 · Requires BBEdit 16.1 or later.
 
 - MATLAB.bbdlm defines the MATLAB language rules.
 - MATLAB-Light.bbColorScheme uses dark text on a white background.
@@ -87,7 +87,7 @@ and restart BBEdit.
 3. What matlabSyntaxGallery.m is for
 ====================================
 
-The gallery is a visual test file with 15 numbered sections. Open it in BBEdit
+The gallery is a visual test file with 19 numbered sections. Open it in BBEdit
 to check colours, folding and navigation, or open it alongside the MATLAB
 Editor to compare the same code. You can leave it in the extracted folder. No
 installation or execution is required.
@@ -112,6 +112,16 @@ What to look for
 In section 05, check that end in cube(:, end, 1) uses the ordinary text colour
 and that the if block below it folds. The function menu should show lastColumn
 and indexBounds even though their declarations span multiple lines.
+
+Compare sections 16–18. Input, output and repeating declarations should use
+the validation colour. In disp double and if (1), only if should be blue.
+Section 19 tests nested cell indexing, a continued anonymous function and an
+inline conditional.
+
+The module recognises common single-line validation forms by their spelling
+and nearby code. Size-only declarations and custom validators can be
+ambiguous. The gallery’s output validation example requires MATLAB R2022b or
+later to run.
 
 Optional checks in MATLAB
 -------------------------
