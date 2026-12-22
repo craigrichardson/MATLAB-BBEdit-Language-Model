@@ -13,7 +13,7 @@
 	<key>InvisibleSpacesColor</key>
 	<string>rgba(0.501960784,0.521568627,0.545098039,1.0)</string>
 	<key>PrimaryHighlightColor</key>
-	<string>rgba(0.141176471,0.270588235,0.380392157,1.0)</string>
+	<string>rgba(0.090196078,0.219607843,0.341176471,1.0)</string>
 	<key>SecondaryHighlightColor</key>
 	<string>rgba(0.200000000,0.211764706,0.227450980,1.0)</string>
 	<key>SpellingColor</key>

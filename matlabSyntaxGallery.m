@@ -1,6 +1,6 @@
 %% MATLAB syntax gallery
 function matlabSyntaxGallery(mode)
-    % MATLAB for BBEdit 0.9.2
+    % MATLAB for BBEdit 0.9.3
     % Open this file in MATLAB or BBEdit to compare syntax colours.
     % Use the function menu to jump to an example. Running is optional.
     % Run matlabSyntaxGallery to check the examples in local workspaces.

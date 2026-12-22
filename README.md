@@ -8,12 +8,14 @@ BBEdit 16.1 introduced **Declarative Language Modules (DLMs)** and Language Play
 
 This package uses a DLM to define MATLAB syntax highlighting, code folding and function navigation within BBEdit.
 
-**Version 0.9.2 · Requires BBEdit 16.1 or later.**
+**Version 0.9.3 · Requires BBEdit 16.1 or later.**
 
 - `MATLAB.bbdlm` defines the MATLAB language rules.
 - `MATLAB-Light.bbColorScheme` uses dark text on a white background.
 - `MATLAB-Dark.bbColorScheme` uses light text on a near-black background.
 - [matlabSyntaxGallery.m](matlabSyntaxGallery.m) contains the examples for checking the installation.
+
+Version 0.9.3 improves selected text contrast in both schemes. To update an existing installation, replace the module and both colour schemes, then restart BBEdit.
 
 Both schemes approximate the MATLAB Editor’s colours. Section headings use the comment colour without bold type or horizontal dividers. Complex indexing and validation expressions may look different in BBEdit. The module does not execute MATLAB code or provide MATLAB Code Analyzer diagnostics.
 
@@ -89,3 +91,5 @@ matlabSyntaxGallery("classes")
 ```
 
 The gallery stores the class definitions as text so all examples fit in one file. This command opens **NavigationExample**, **SyntaxSample** and **SyntaxState** in three unsaved MATLAB Editor tabs. To check class highlighting in BBEdit, copy each tab into a separate new BBEdit document and select **MATLAB** from the language menu. You can close the temporary documents without saving them.
+
+For automated checks, see the [regression test guide](tests/README.md).

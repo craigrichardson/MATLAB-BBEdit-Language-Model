@@ -13,9 +13,9 @@
 	<key>InvisibleSpacesColor</key>
 	<string>rgba(0.674509804,0.713725490,0.756862745,1.0)</string>
 	<key>PrimaryHighlightColor</key>
-	<string>rgba(0.717647059,0.850980392,1.000000000,1.0)</string>
+	<string>rgba(0.823529412,0.956862745,1.000000000,1.0)</string>
 	<key>SecondaryHighlightColor</key>
-	<string>rgba(0.874509804,0.890196078,0.909803922,1.0)</string>
+	<string>rgba(0.941176471,0.945098039,0.952941176,1.0)</string>
 	<key>SpellingColor</key>
 	<string>rgba(0.772549020,0.129411765,0.156862745,1.0)</string>
 	<key>com.barebones.bblm.block-comment</key>
