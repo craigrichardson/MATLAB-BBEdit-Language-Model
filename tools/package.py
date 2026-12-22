@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "MATLAB.bbdlm", "MATLAB-Light.bbColorScheme", "MATLAB-Dark.bbColorScheme",
-    "matlabSyntaxGallery.m", "README.txt", "README.md", "CHANGELOG.md",
+    "matlabSyntaxGallery.m", "README.txt", "README.md", "CHANGELOG.md", "LICENSE",
 )
 
 
@@ -15,8 +15,6 @@ def build(destination):
     module = json.loads((ROOT / "MATLAB.bbdlm").read_text(encoding="utf-8"))
     version = module["BBLMVersionString"]
     names = list(FILES)
-    if (ROOT / "LICENSE").is_file():
-        names.append("LICENSE")
     destination.mkdir(parents=True, exist_ok=True)
     path = destination / f"MATLAB-BBEdit-{version}.zip"
     # Fixed metadata and stored entries give identical bytes across platforms.

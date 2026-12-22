@@ -18,9 +18,8 @@ class Installation(unittest.TestCase):
             with zipfile.ZipFile(archive) as z:
                 expected = {'MATLAB.bbdlm', 'MATLAB-Light.bbColorScheme',
                             'MATLAB-Dark.bbColorScheme', 'README.md', 'README.txt',
-                            'CHANGELOG.md', 'matlabSyntaxGallery.m'}
-                if (ROOT / 'LICENSE').is_file():
-                    expected.add('LICENSE')
+                            'CHANGELOG.md', 'matlabSyntaxGallery.m', 'LICENSE'}
+                self.assertEqual(z.read('LICENSE'), (ROOT / 'LICENSE').read_bytes())
                 self.assertCountEqual(z.namelist(), expected)
                 for name in ('README.md', 'README.txt'):
                     self.assertIn(archive.name, z.read(name).decode())

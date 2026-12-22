@@ -25,6 +25,14 @@ See the [changelog](CHANGELOG.md) for earlier versions.
 
 Both schemes approximate the MATLAB Editor’s colours. Section headings use the comment colour without bold type or horizontal dividers. Complex indexing and validation expressions may look different in BBEdit. The module does not execute MATLAB code or provide MATLAB Code Analyzer diagnostics.
 
+### Licence
+
+Copyright (c) 2026 Craig Richardson.
+
+Distributed under the [MIT License](LICENSE).
+
+This independent project is not affiliated with or endorsed by MathWorks, the developer of MATLAB, or Bare Bones Software, the developer of BBEdit.
+
 ## 2. How to install it in BBEdit
 
 Choose **BBEdit → About BBEdit** to check your version. In Finder, double-click `MATLAB-BBEdit-1.0.zip` and open the extracted folder. Keep it open while you install the files.

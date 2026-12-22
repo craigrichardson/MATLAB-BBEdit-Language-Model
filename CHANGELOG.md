@@ -4,6 +4,7 @@
 
 First stable package for BBEdit 16.1 and later on macOS. The installation ZIP includes the MATLAB language module, light and dark colour schemes, the 19-section syntax gallery and documentation. The syntax rules and colours are unchanged from 0.9.3.
 
+- Licensed the project under the MIT License and included LICENSE in the installation ZIP.
 - Added a compatibility guide and a visual checklist for checking both appearances in BBEdit.
 - Added a repeatable packaging step that leaves developer tools, tests and workflows out of the installation ZIP.
 - Documented the limits of pattern-based highlighting and the distinction between visual checks and MATLAB execution.
