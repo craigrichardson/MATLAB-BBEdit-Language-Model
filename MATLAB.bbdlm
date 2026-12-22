@@ -3,8 +3,8 @@
   "BBLMLanguageDescriptionVersion": 1,
   "BBLMLanguageDisplayName": "MATLAB",
   "BBLMLanguageCode": "MtDL",
-  "BBLMVersionString": "0.9.3",
-  "BBLMBuildNumber": 12,
+  "BBLMVersionString": "1.0",
+  "BBLMBuildNumber": 13,
   "BBLMFilenameExtensions": [
     "m"
   ],

@@ -30,7 +30,7 @@ class Package(unittest.TestCase):
         self.assertIn('m', MODULE['BBLMFilenameExtensions'])
         self.assertGreater(MODULE['BBLMBuildNumber'], 0)
         version = MODULE['BBLMVersionString']
-        self.assertRegex(version, r'^\d+\.\d+\.\d+$')
+        self.assertRegex(version, r'^\d+\.\d+(?:\.\d+)?$')
         self.assertIn('MATLAB for BBEdit ' + version + '\n', GALLERY)
         for name in ('README.txt', 'README.md'):
             doc = (ROOT / name).read_text(encoding='utf-8')

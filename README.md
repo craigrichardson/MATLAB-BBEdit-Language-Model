@@ -1,4 +1,4 @@
-# MATLAB-BBEdit-Language-Model
+# MATLAB Language Module for BBEdit
 
 ## 1. What this package does
 
@@ -8,20 +8,26 @@ BBEdit 16.1 introduced **Declarative Language Modules (DLMs)** and Language Play
 
 This package uses a DLM to define MATLAB syntax highlighting, code folding and function navigation within BBEdit.
 
-**Version 0.9.3 · Requires BBEdit 16.1 or later.**
+**Version 1.0 · Requires BBEdit 16.1 or later.**
 
 - `MATLAB.bbdlm` defines the MATLAB language rules.
 - `MATLAB-Light.bbColorScheme` uses dark text on a white background.
 - `MATLAB-Dark.bbColorScheme` uses light text on a near-black background.
 - [matlabSyntaxGallery.m](matlabSyntaxGallery.m) contains the examples for checking the installation.
 
-Version 0.9.3 improves selected text contrast in both schemes. To update an existing installation, replace the module and both colour schemes, then restart BBEdit.
+### Compatibility
+
+- **BBEdit** — Version 16.1 or later on macOS. Use plain-text MATLAB `.m` files. Binary `.mlx` Live Scripts are unsupported.
+- **MATLAB** — Optional for viewing the gallery. Running all examples requires MATLAB R2022b or later because the gallery uses output argument validation.
+- **Updating from 0.9.3** — The syntax rules and palettes are unchanged. Replace `MATLAB.bbdlm` and restart BBEdit. You can keep your existing colour schemes.
+
+See the [changelog](CHANGELOG.md) for earlier versions.
 
 Both schemes approximate the MATLAB Editor’s colours. Section headings use the comment colour without bold type or horizontal dividers. Complex indexing and validation expressions may look different in BBEdit. The module does not execute MATLAB code or provide MATLAB Code Analyzer diagnostics.
 
 ## 2. How to install it in BBEdit
 
-Choose **BBEdit → About BBEdit** to check your version. In Finder, double-click the downloaded ZIP file and open the extracted folder. Keep it open while you install the files.
+Choose **BBEdit → About BBEdit** to check your version. In Finder, double-click `MATLAB-BBEdit-1.0.zip` and open the extracted folder. Keep it open while you install the files.
 
 ### Step 1. Install the language module
 
@@ -58,7 +64,9 @@ Choose **BBEdit → About BBEdit** to check your version. In Finder, double-clic
 
 The gallery is a visual test file with 19 numbered sections. Open it in BBEdit to check colours, folding and navigation, or open it alongside the MATLAB Editor to compare the same code. You can leave it in the extracted folder. No installation or execution is required.
 
-### What to look for
+### Visual checks in BBEdit
+
+Try the following checks with each installed scheme. Select a few lines containing strings, comments and keywords to check readability. The light scheme uses a white background and the dark scheme uses a near-black background.
 
 - **Section navigation** — Use the function menu to find `sectionMenuTest`. Look for the three test headings, **Initialise example variables** and the local function `configureExample`. Blank headings, `%%NoSpace` and triple-percent comments should be omitted.
 - **Strings and transpose** — In `testMatrixOperators`, the apostrophes in `Z'` and `Z.'` should leave the following code in its normal colour.
@@ -70,7 +78,7 @@ In section 05, check that `end` in `cube(:, end, 1)` uses the ordinary text colo
 
 Compare sections 16–18. Input, output and repeating declarations should use the validation colour. In `disp double` and `if (1)`, only `if` should be blue. Section 19 tests nested cell indexing, a continued anonymous function and an inline conditional.
 
-The module recognises common single-line validation forms by their spelling and nearby code. Size-only declarations and custom validators can be ambiguous. The gallery’s output validation example requires MATLAB R2022b or later to run.
+The module recognises common single-line validation forms by their spelling and nearby code. Size-only declarations and custom validators can be ambiguous. BBEdit uses the validation colour for recognised declarations. It does not track variable scope across the file.
 
 ### Optional checks in MATLAB
 
@@ -92,4 +100,4 @@ matlabSyntaxGallery("classes")
 
 The gallery stores the class definitions as text so all examples fit in one file. This command opens **NavigationExample**, **SyntaxSample** and **SyntaxState** in three unsaved MATLAB Editor tabs. To check class highlighting in BBEdit, copy each tab into a separate new BBEdit document and select **MATLAB** from the language menu. You can close the temporary documents without saving them.
 
-For automated checks, see the [regression test guide](tests/README.md).
+Automated checks cover the syntax rules, gallery and colour values. They cannot verify how BBEdit draws the document or run the gallery in MATLAB. The GitHub repository includes a regression test guide in `tests/README.md`.
